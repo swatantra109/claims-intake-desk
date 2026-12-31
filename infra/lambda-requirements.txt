@@ -1,0 +1,6 @@
+# Only what runs on AWS. Lambda already has boto3.
+pydantic==2.14.4
+pypdf==7.4.2
+pillow==13.0.0
+pypdfium2==5.16.1
+anthropic==2.25.0

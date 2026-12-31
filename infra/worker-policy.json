@@ -1,0 +1,13 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "Files", "Effect": "Allow", "Action": ["s3:GetObject", "s3:PutObject"], "Resource": "arn:aws:s3:::BUCKET_NAME/*"},
+    {"Sid": "ListFiles", "Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::BUCKET_NAME"},
+    {"Sid": "Status", "Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem"], "Resource": "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/claims"},
+    {"Sid": "Readers", "Effect": "Allow", "Action": ["textract:AnalyzeExpense", "comprehend:DetectPiiEntities"], "Resource": "*"},
+    {"Sid": "ClaudeKey", "Effect": "Allow", "Action": "ssm:GetParameter", "Resource": "arn:aws:ssm:REGION:ACCOUNT_ID:parameter/claims/anthropic-key"},
+    {"Sid": "StartRuns", "Effect": "Allow", "Action": "states:StartExecution", "Resource": "arn:aws:states:REGION:ACCOUNT_ID:stateMachine:claims"},
+    {"Sid": "Queue", "Effect": "Allow", "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"], "Resource": "arn:aws:sqs:REGION:ACCOUNT_ID:claims"},
+    {"Sid": "Logs", "Effect": "Allow", "Action": ["logs:CreateLogStream", "logs:PutLogEvents"], "Resource": "arn:aws:logs:REGION:ACCOUNT_ID:log-group:/aws/lambda/claims-*"}
+  ]
+}
