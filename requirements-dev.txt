@@ -1,2 +1,4 @@
-# For the AWS steps on the Mac.
+# For the AWS steps and tests on the Mac.
 boto3[crt]==1.45.11
+moto[s3,dynamodb,stepfunctions]==5.2.7
+pypdfium2==5.16.1
