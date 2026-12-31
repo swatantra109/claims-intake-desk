@@ -24,3 +24,11 @@ def next_options(*chosen: str) -> list[str]:
     for answer in chosen:
         options = options[answer]
     return list(options)
+
+
+def is_complete(path: list[str]) -> bool:
+    """True when every answer is allowed and no question is left open."""
+    try:
+        return next_options(*path) == []
+    except KeyError:
+        return False
