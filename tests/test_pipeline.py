@@ -60,3 +60,24 @@ def test_another_name_on_the_invoice_is_covered_and_still_caught():
     process(pack(27), spy, set())
     assert "Bill to: PERSON_2" in spy.given.text and "Julia" not in spy.given.text
     assert process(pack(27), PatternModel(), set()).reasons == ["name_mismatch"]
+
+class Guesser:
+    """Reads the invoice like the patterns, but always says water from a pipe."""
+
+    def __init__(self, evidence):
+        self.evidence = evidence
+
+    def extract(self, given: ModelInput) -> Reading:
+        reading = PatternModel().extract(given)
+        reading.found.damage = ["property", "building", "water", "pipe"]
+        reading.found.damage_evidence = self.evidence
+        return reading
+
+
+@pytest.mark.parametrize("evidence", [None, "", "Copper section", "a pipe burst"])
+def test_a_guess_without_the_customers_words_goes_to_a_person(evidence):
+    assert process(pack(22), Guesser(evidence), set()).reasons == ["check_damage"]
+
+
+def test_a_real_quote_goes_through_whatever_its_capitals_and_full_stop():
+    assert process(pack(1), Guesser("a pipe BURST behind the kitchen wall"), set()).route == "ready"

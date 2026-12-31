@@ -27,6 +27,7 @@ class ReadLine(BaseModel):
 
 class Extraction(BaseModel):
     """What the model must return. None means: not visible in the documents."""
+    damage_evidence: str | None = Field(description="The customer's own words that show the cause, copied exactly")
     damage: list[str] = Field(description="Your path through the damage tree. Empty if unclear")
     repairer: str | None = Field(description="Business that issued the invoice")
     invoice_number: str | None
@@ -87,10 +88,10 @@ class PatternModel:
         if values["invoice_date"]:
             values["invoice_date"] = datetime.strptime(values["invoice_date"], "%d %b %Y").date().isoformat()
         story = re.search(r"What happened: (.+)", given.text).group(1).lower()
-        path = next((p.split() for word, p in self.WORDS.items() if word in story), [])
+        word, path = next(((w, p.split()) for w, p in self.WORDS.items() if w in story), (None, []))
         rows = re.findall(r"Item: (.+) = ([\d.]+)", given.text)
         lines = [ReadLine(description=d, amount=a) for d, a in rows]
-        return Reading(Extraction(**values, damage=path, lines=lines, photo_damage=None), "pattern")
+        return Reading(Extraction(**values, damage=path, damage_evidence=word, lines=lines, photo_damage=None), "pattern")
 
 
 class OffModel:

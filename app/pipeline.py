@@ -1,4 +1,5 @@
 """One claim from start to finish: mask, ask the model, put back, check, route."""
+import re
 from dataclasses import dataclass
 
 from pydantic import ValidationError
@@ -22,14 +23,22 @@ class Decision:
 def build_claim(form: ClaimForm, found: Extraction) -> tuple[Claim | None, list[str]]:
     """Join the form and what was read, or say which fields stopped it."""
     try:
-        return Claim(**form.model_dump(), **found.model_dump(exclude={"photo_damage"})), []
+        return Claim(**form.model_dump(), **found.model_dump(exclude={"photo_damage", "damage_evidence"})), []
     except ValidationError as error:
         return None, sorted({f"check_{e['loc'][0]}" for e in error.errors()})
+
+
+def is_quoted(quote: str | None, story: str) -> bool:
+    """True when the quote stands word for word in what the customer wrote."""
+    words, story_words = (" ".join(re.findall(r"\w+", t.casefold())) for t in (quote or "", story))
+    return bool(words) and f" {words} " in f" {story_words} "
 
 
 def check(form: ClaimForm, reading: Reading, facts: Facts) -> Decision:
     """Run every rule. One reason is enough to need a person."""
     claim, reasons = build_claim(form, reading.found)
+    if "check_damage" not in reasons and not is_quoted(reading.found.damage_evidence, form.description):
+        reasons.append("check_damage")  # a guess: nothing the customer wrote supports it
     if claim:
         reasons += claim_problems(claim)
     reasons += pack_problems(facts)
