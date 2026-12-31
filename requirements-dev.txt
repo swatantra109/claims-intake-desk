@@ -1,0 +1,2 @@
+# For the AWS steps on the Mac.
+boto3[crt]==1.45.11
