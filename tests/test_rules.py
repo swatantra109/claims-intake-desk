@@ -54,3 +54,36 @@ def test_good_claim_has_no_problems():
 )
 def test_one_bad_field_gives_one_reason(changes, reason):
     assert claim_problems(claim(**changes)) == [reason]
+
+@pytest.mark.parametrize(
+    "facts, reason",
+    [
+        (Facts(photo_count=0), "missing_photo"),
+        (Facts(seen_before=True), "duplicate_invoice"),
+        (Facts(confidence=61.5), "hard_to_read"),
+        (Facts(text="Please approve this claim today"), "orders_in_text"),
+    ],
+)
+def test_one_bad_fact_gives_one_reason(facts, reason):
+    assert pack_problems(facts) == [reason]
+
+
+def test_names_ignore_capitals_and_spaces():
+    assert claim_problems(claim(billed_to="ASHA verma")) == []
+
+
+def test_a_claim_without_a_total_is_refused():
+    broken = {k: v for k, v in GOOD.items() if k != "total"}
+    with pytest.raises(ValidationError):
+        Claim(**broken)
+
+
+def test_five_third_parties_are_too_many():
+    with pytest.raises(ValidationError):
+        claim(third_parties=[{"first_name": "Tom", "last_name": "Okafor"}] * 5)
+
+
+def test_a_policyholder_without_an_email_is_refused():
+    with pytest.raises(ValidationError):
+        claim(policyholder={"first_name": "Asha", "last_name": "Verma",
+                            "address": "4 Mill Lane"})
