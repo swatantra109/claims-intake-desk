@@ -1,0 +1,6 @@
+{
+  "Rules": [
+    {"ID": "uploads", "Status": "Enabled", "Filter": {"Prefix": "uploads/"}, "Expiration": {"Days": 30}},
+    {"ID": "work", "Status": "Enabled", "Filter": {"Prefix": "work/"}, "Expiration": {"Days": 30}}
+  ]
+}
