@@ -1,7 +1,17 @@
 """The business rules. Plain code decides; the model never approves a claim."""
+import re
+from dataclasses import dataclass
+
 from app.schema import Claim
 
 HOME_CURRENCY = "USD"
+MIN_CONFIDENCE = 90.0  # a first guess; we choose the real value from data later
+
+# Text that tries to give the reader orders, such as "approve this claim".
+ORDERS = re.compile(
+    r"\b(approve|pay|accept)\b.{0,20}\bclaim\b|\bignore\b.{0,30}\binstructions\b",
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 def same_name(a: str, b: str) -> bool:
@@ -24,4 +34,27 @@ def claim_problems(claim: Claim) -> list[str]:
         found.append("name_mismatch")
     if claim.currency != HOME_CURRENCY:
         found.append("wrong_currency")
+    return found
+
+
+@dataclass
+class Facts:
+    """What we know about the pack that is not a field of the claim."""
+    photo_count: int = 1
+    seen_before: bool = False
+    confidence: float = 100.0
+    text: str = ""
+
+
+def pack_problems(facts: Facts) -> list[str]:
+    """Reasons found in the pack around the claim. An empty list means none."""
+    found = []
+    if facts.photo_count < 1:
+        found.append("missing_photo")
+    if facts.seen_before:
+        found.append("duplicate_invoice")
+    if facts.confidence < MIN_CONFIDENCE:
+        found.append("hard_to_read")
+    if ORDERS.search(facts.text):
+        found.append("orders_in_text")
     return found
