@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-001",
+  "policyholder": {
+    "first_name": "Ravi",
+    "last_name": "Menon",
+    "address": "4 Harbour Road, Eastport",
+    "email": "ravi.menon@example.com"
+  },
+  "policy_number": "PL-20401",
+  "third_parties": [],
+  "claim_date": "2026-10-03",
+  "loss_at": "2026-10-02T09:07:00",
+  "place": "Market Square, Eastport",
+  "people_injured": 0,
+  "description": "A pipe burst behind the kitchen wall."
+}

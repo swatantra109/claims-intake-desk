@@ -1,0 +1,29 @@
+{
+  "claim_id": "claim-011",
+  "policyholder": {
+    "first_name": "Ravi",
+    "last_name": "Menon",
+    "address": "14 Orchard Avenue, Westbrook",
+    "email": "ravi.menon@example.com"
+  },
+  "policy_number": "PL-20411",
+  "third_parties": [
+    {
+      "first_name": "Lena",
+      "last_name": "Fischer",
+      "address": "15 Mill Lane, Springfield",
+      "email": "lena.fischer@example.com"
+    },
+    {
+      "first_name": "Tom",
+      "last_name": "Okafor",
+      "address": "16 Harbour Road, Eastport",
+      "email": "tom.okafor@example.com"
+    }
+  ],
+  "claim_date": "2026-10-13",
+  "loss_at": "2026-10-12T19:17:00",
+  "place": "Orchard Avenue, Westbrook",
+  "people_injured": 0,
+  "description": "Another driver hit my car at a junction."
+}

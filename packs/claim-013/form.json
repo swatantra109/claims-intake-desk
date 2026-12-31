@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-013",
+  "policyholder": {
+    "first_name": "Tom",
+    "last_name": "Okafor",
+    "address": "16 Harbour Road, Eastport",
+    "email": "tom.okafor@example.com"
+  },
+  "policy_number": "PL-20413",
+  "third_parties": [],
+  "claim_date": "2026-10-15",
+  "loss_at": "2026-10-14T09:31:00",
+  "place": "Market Square, Eastport",
+  "people_injured": 0,
+  "description": "Rain came in through the roof."
+}

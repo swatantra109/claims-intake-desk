@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-028",
+  "policyholder": {
+    "first_name": "Julia",
+    "last_name": "Stone",
+    "address": "31 Harbour Road, Eastport",
+    "email": "julia.stone@example.com"
+  },
+  "policy_number": "PL-20428",
+  "third_parties": [],
+  "claim_date": "2026-10-30",
+  "loss_at": "2026-10-29T12:16:00",
+  "place": "Market Square, Eastport",
+  "people_injured": 0,
+  "description": "A storm blew tiles off the house."
+}

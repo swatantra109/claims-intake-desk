@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-012",
+  "policyholder": {
+    "first_name": "Lena",
+    "last_name": "Fischer",
+    "address": "15 Mill Lane, Springfield",
+    "email": "lena.fischer@example.com"
+  },
+  "policy_number": "PL-20412",
+  "third_parties": [],
+  "claim_date": "2026-10-14",
+  "loss_at": "2026-10-13T08:24:00",
+  "place": "Station Street, Northfield",
+  "people_injured": 0,
+  "description": "Strong wind pushed the garden wall over."
+}

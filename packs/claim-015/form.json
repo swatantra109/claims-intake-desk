@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-015",
+  "policyholder": {
+    "first_name": "Carlos",
+    "last_name": "Duarte",
+    "address": "18 Mill Lane, Springfield",
+    "email": "carlos.duarte@example.com"
+  },
+  "policy_number": "PL-20415",
+  "third_parties": [],
+  "claim_date": "2026-10-17",
+  "loss_at": "2026-10-16T11:45:00",
+  "place": "Station Street, Northfield",
+  "people_injured": 0,
+  "description": "There was a theft, and my laptop is gone."
+}

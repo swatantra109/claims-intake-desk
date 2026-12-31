@@ -1,0 +1,42 @@
+{
+  "claim": {
+    "claim_id": "claim-004",
+    "policyholder": {
+      "first_name": "Mei",
+      "last_name": "Tanaka",
+      "address": "7 Harbour Road, Eastport",
+      "email": "mei.tanaka@example.com"
+    },
+    "policy_number": "PL-20404",
+    "third_parties": [],
+    "claim_date": "2026-10-06",
+    "loss_at": "2026-10-05T12:28:00",
+    "place": "Market Square, Eastport",
+    "people_injured": 0,
+    "description": "The cooker went up in flames and the walls are black.",
+    "damage": [
+      "property",
+      "building",
+      "fire"
+    ],
+    "repairer": "Greenfield Interiors",
+    "invoice_number": "INV-1004",
+    "invoice_date": "2026-10-08",
+    "billed_to": "Mei Tanaka",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Kitchen cupboards",
+        "amount": "980.00"
+      },
+      {
+        "description": "Smoke cleaning",
+        "amount": "340.00"
+      }
+    ],
+    "tax": "105.60",
+    "total": "1425.60"
+  },
+  "route": "ready",
+  "reason": null
+}

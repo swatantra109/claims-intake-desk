@@ -1,0 +1,42 @@
+{
+  "claim": {
+    "claim_id": "claim-028",
+    "policyholder": {
+      "first_name": "Julia",
+      "last_name": "Stone",
+      "address": "31 Harbour Road, Eastport",
+      "email": "julia.stone@example.com"
+    },
+    "policy_number": "PL-20428",
+    "third_parties": [],
+    "claim_date": "2026-10-30",
+    "loss_at": "2026-10-29T12:16:00",
+    "place": "Market Square, Eastport",
+    "people_injured": 0,
+    "description": "A storm blew tiles off the house.",
+    "damage": [
+      "property",
+      "building",
+      "storm"
+    ],
+    "repairer": "Cedar Lane Builders",
+    "invoice_number": "INV-1028",
+    "invoice_date": "2026-11-01",
+    "billed_to": "Julia Stone",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Bricks and tiles",
+        "amount": "512.40"
+      },
+      {
+        "description": "Labour, 6 hours",
+        "amount": "360.00"
+      }
+    ],
+    "tax": "69.79",
+    "total": "942.19"
+  },
+  "route": "review",
+  "reason": "hard_to_read"
+}

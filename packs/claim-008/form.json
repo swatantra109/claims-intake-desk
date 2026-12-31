@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-008",
+  "policyholder": {
+    "first_name": "Julia",
+    "last_name": "Stone",
+    "address": "11 Orchard Avenue, Westbrook",
+    "email": "julia.stone@example.com"
+  },
+  "policy_number": "PL-20408",
+  "third_parties": [],
+  "claim_date": "2026-10-10",
+  "loss_at": "2026-10-09T16:56:00",
+  "place": "Orchard Avenue, Westbrook",
+  "people_injured": 0,
+  "description": "The upstairs ceiling drips when it rains, because a tile is missing."
+}

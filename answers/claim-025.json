@@ -1,0 +1,46 @@
+{
+  "claim": {
+    "claim_id": "claim-025",
+    "policyholder": {
+      "first_name": "Carlos",
+      "last_name": "Duarte",
+      "address": "28 Harbour Road, Eastport",
+      "email": "carlos.duarte@example.com"
+    },
+    "policy_number": "PL-20425",
+    "third_parties": [],
+    "claim_date": "2026-10-27",
+    "loss_at": "2026-10-26T09:55:00",
+    "place": "Market Square, Eastport",
+    "people_injured": 0,
+    "description": "There was a theft, and my laptop is gone.",
+    "damage": [
+      "property",
+      "contents",
+      "theft"
+    ],
+    "repairer": "Corner Electronics",
+    "invoice_number": "INV-1025",
+    "invoice_date": "2026-10-29",
+    "billed_to": "Carlos Duarte",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Replacement device",
+        "amount": "749.00"
+      },
+      {
+        "description": "Delivery",
+        "amount": "25.00"
+      },
+      {
+        "description": "Setup",
+        "amount": "40.00"
+      }
+    ],
+    "tax": "65.12",
+    "total": "879.12"
+  },
+  "route": "review",
+  "reason": "missing_photo"
+}

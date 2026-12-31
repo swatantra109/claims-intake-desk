@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-019",
+  "policyholder": {
+    "first_name": "Ben",
+    "last_name": "Carter",
+    "address": "22 Harbour Road, Eastport",
+    "email": "ben.carter@example.com"
+  },
+  "policy_number": "PL-20419",
+  "third_parties": [],
+  "claim_date": "2026-10-21",
+  "loss_at": "2026-10-20T15:13:00",
+  "place": "Market Square, Eastport",
+  "people_injured": 0,
+  "description": "A fire in the kitchen burned the cupboards."
+}

@@ -1,0 +1,42 @@
+{
+  "claim": {
+    "claim_id": "claim-024",
+    "policyholder": {
+      "first_name": "Mei",
+      "last_name": "Tanaka",
+      "address": "27 Mill Lane, Springfield",
+      "email": "mei.tanaka@example.com"
+    },
+    "policy_number": "PL-20424",
+    "third_parties": [],
+    "claim_date": "2026-10-26",
+    "loss_at": "2026-10-25T08:48:00",
+    "place": "Station Street, Northfield",
+    "people_injured": 0,
+    "description": "A fire in the kitchen burned the cupboards.",
+    "damage": [
+      "property",
+      "building",
+      "fire"
+    ],
+    "repairer": "Greenfield Interiors",
+    "invoice_number": "INV-1024",
+    "invoice_date": "2026-10-20",
+    "billed_to": "Mei Tanaka",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Kitchen cupboards",
+        "amount": "980.00"
+      },
+      {
+        "description": "Smoke cleaning",
+        "amount": "340.00"
+      }
+    ],
+    "tax": "105.60",
+    "total": "1425.60"
+  },
+  "route": "review",
+  "reason": "invoice_before_loss"
+}

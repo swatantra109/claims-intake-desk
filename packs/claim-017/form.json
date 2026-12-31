@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-017",
+  "policyholder": {
+    "first_name": "Omar",
+    "last_name": "Haddad",
+    "address": "20 Orchard Avenue, Westbrook",
+    "email": "omar.haddad@example.com"
+  },
+  "policy_number": "PL-20417",
+  "third_parties": [],
+  "claim_date": "2026-10-19",
+  "loss_at": "2026-10-18T13:59:00",
+  "place": "Orchard Avenue, Westbrook",
+  "people_injured": 0,
+  "description": "A pipe burst behind the kitchen wall."
+}

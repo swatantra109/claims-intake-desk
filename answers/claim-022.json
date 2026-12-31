@@ -1,0 +1,38 @@
+{
+  "claim": {
+    "claim_id": "claim-022",
+    "policyholder": {
+      "first_name": "Lena",
+      "last_name": "Fischer",
+      "address": "25 Harbour Road, Eastport",
+      "email": "lena.fischer@example.com"
+    },
+    "policy_number": "PL-20422",
+    "third_parties": [],
+    "claim_date": "2026-10-24",
+    "loss_at": "2026-10-23T18:34:00",
+    "place": "Market Square, Eastport",
+    "people_injured": 0,
+    "description": "Something is wrong at my place, please call me.",
+    "damage": [],
+    "repairer": "Blue Harbour Plumbing",
+    "invoice_number": "INV-1022",
+    "invoice_date": "2026-10-26",
+    "billed_to": "Lena Fischer",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Copper section",
+        "amount": "148.75"
+      },
+      {
+        "description": "New wall panel",
+        "amount": "610.00"
+      }
+    ],
+    "tax": "60.70",
+    "total": "819.45"
+  },
+  "route": "review",
+  "reason": "check_damage"
+}

@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-010",
+  "policyholder": {
+    "first_name": "Asha",
+    "last_name": "Verma",
+    "address": "13 Harbour Road, Eastport",
+    "email": "asha.verma@example.com"
+  },
+  "policy_number": "PL-20410",
+  "third_parties": [],
+  "claim_date": "2026-10-12",
+  "loss_at": "2026-10-11T18:10:00",
+  "place": "Market Square, Eastport",
+  "people_injured": 0,
+  "description": "There was a theft, and my laptop is gone."
+}

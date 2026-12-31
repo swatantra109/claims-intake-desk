@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-018",
+  "policyholder": {
+    "first_name": "Julia",
+    "last_name": "Stone",
+    "address": "21 Mill Lane, Springfield",
+    "email": "julia.stone@example.com"
+  },
+  "policy_number": "PL-20418",
+  "third_parties": [],
+  "claim_date": "2026-10-20",
+  "loss_at": "2026-10-19T14:06:00",
+  "place": "Station Street, Northfield",
+  "people_injured": 0,
+  "description": "Rain came in through the roof."
+}

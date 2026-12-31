@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-003",
+  "policyholder": {
+    "first_name": "Tom",
+    "last_name": "Okafor",
+    "address": "6 Mill Lane, Springfield",
+    "email": "tom.okafor@example.com"
+  },
+  "policy_number": "PL-20403",
+  "third_parties": [],
+  "claim_date": "2026-10-05",
+  "loss_at": "2026-10-04T11:21:00",
+  "place": "Station Street, Northfield",
+  "people_injured": 0,
+  "description": "Rain came in through the roof."
+}

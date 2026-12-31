@@ -1,0 +1,43 @@
+{
+  "claim": {
+    "claim_id": "claim-006",
+    "policyholder": {
+      "first_name": "Nina",
+      "last_name": "Petrov",
+      "address": "9 Mill Lane, Springfield",
+      "email": "nina.petrov@example.com"
+    },
+    "policy_number": "PL-20406",
+    "third_parties": [],
+    "claim_date": "2026-10-08",
+    "loss_at": "2026-10-07T14:42:00",
+    "place": "Station Street, Northfield",
+    "people_injured": 0,
+    "description": "A pipe burst behind the kitchen wall.",
+    "damage": [
+      "property",
+      "building",
+      "water",
+      "pipe"
+    ],
+    "repairer": "Blue Harbour Plumbing",
+    "invoice_number": "INV-1006",
+    "invoice_date": "2026-10-10",
+    "billed_to": "Nina Petrov",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Copper section",
+        "amount": "148.75"
+      },
+      {
+        "description": "New wall panel",
+        "amount": "610.00"
+      }
+    ],
+    "tax": "60.70",
+    "total": "819.45"
+  },
+  "route": "ready",
+  "reason": null
+}

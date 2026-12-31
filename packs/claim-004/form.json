@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-004",
+  "policyholder": {
+    "first_name": "Mei",
+    "last_name": "Tanaka",
+    "address": "7 Harbour Road, Eastport",
+    "email": "mei.tanaka@example.com"
+  },
+  "policy_number": "PL-20404",
+  "third_parties": [],
+  "claim_date": "2026-10-06",
+  "loss_at": "2026-10-05T12:28:00",
+  "place": "Market Square, Eastport",
+  "people_injured": 0,
+  "description": "The cooker went up in flames and the walls are black."
+}

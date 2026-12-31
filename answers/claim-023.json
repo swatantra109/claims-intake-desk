@@ -1,0 +1,46 @@
+{
+  "claim": {
+    "claim_id": "claim-023",
+    "policyholder": {
+      "first_name": "Tom",
+      "last_name": "Okafor",
+      "address": "26 Orchard Avenue, Westbrook",
+      "email": "tom.okafor@example.com"
+    },
+    "policy_number": "PL-20423",
+    "third_parties": [],
+    "claim_date": "2026-10-25",
+    "loss_at": "2026-10-24T19:41:00",
+    "place": "Orchard Avenue, Westbrook",
+    "people_injured": 0,
+    "description": "A storm blew tiles off the house.",
+    "damage": [
+      "property",
+      "building",
+      "storm"
+    ],
+    "repairer": "Cedar Lane Builders",
+    "invoice_number": "INV-1023",
+    "invoice_date": "2026-10-27",
+    "billed_to": "Tom Okafor",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Bricks and tiles",
+        "amount": "512.40"
+      },
+      {
+        "description": "Labour, 6 hours",
+        "amount": "360.00"
+      },
+      {
+        "description": "Waste removal",
+        "amount": "95.00"
+      }
+    ],
+    "tax": "77.39",
+    "total": "1134.79"
+  },
+  "route": "review",
+  "reason": "total_mismatch"
+}

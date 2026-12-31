@@ -1,0 +1,23 @@
+{
+  "claim_id": "claim-016",
+  "policyholder": {
+    "first_name": "Nina",
+    "last_name": "Petrov",
+    "address": "19 Harbour Road, Eastport",
+    "email": "nina.petrov@example.com"
+  },
+  "policy_number": "PL-20416",
+  "third_parties": [
+    {
+      "first_name": "Omar",
+      "last_name": "Haddad",
+      "address": "20 Orchard Avenue, Westbrook",
+      "email": "omar.haddad@example.com"
+    }
+  ],
+  "claim_date": "2026-10-18",
+  "loss_at": "2026-10-17T12:52:00",
+  "place": "Market Square, Eastport",
+  "people_injured": 0,
+  "description": "Someone drove into the back of me at a red light."
+}

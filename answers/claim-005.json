@@ -1,0 +1,46 @@
+{
+  "claim": {
+    "claim_id": "claim-005",
+    "policyholder": {
+      "first_name": "Carlos",
+      "last_name": "Duarte",
+      "address": "8 Orchard Avenue, Westbrook",
+      "email": "carlos.duarte@example.com"
+    },
+    "policy_number": "PL-20405",
+    "third_parties": [],
+    "claim_date": "2026-10-07",
+    "loss_at": "2026-10-06T13:35:00",
+    "place": "Orchard Avenue, Westbrook",
+    "people_injured": 0,
+    "description": "There was a theft, and my laptop is gone.",
+    "damage": [
+      "property",
+      "contents",
+      "theft"
+    ],
+    "repairer": "Corner Electronics",
+    "invoice_number": "INV-1005",
+    "invoice_date": "2026-10-09",
+    "billed_to": "Carlos Duarte",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Replacement device",
+        "amount": "749.00"
+      },
+      {
+        "description": "Delivery",
+        "amount": "25.00"
+      },
+      {
+        "description": "Setup",
+        "amount": "40.00"
+      }
+    ],
+    "tax": "65.12",
+    "total": "879.12"
+  },
+  "route": "ready",
+  "reason": null
+}

@@ -1,0 +1,46 @@
+{
+  "claim": {
+    "claim_id": "claim-009",
+    "policyholder": {
+      "first_name": "Ben",
+      "last_name": "Carter",
+      "address": "12 Mill Lane, Springfield",
+      "email": "ben.carter@example.com"
+    },
+    "policy_number": "PL-20409",
+    "third_parties": [],
+    "claim_date": "2026-10-11",
+    "loss_at": "2026-10-10T17:03:00",
+    "place": "Station Street, Northfield",
+    "people_injured": 0,
+    "description": "A fire in the kitchen burned the cupboards.",
+    "damage": [
+      "property",
+      "building",
+      "fire"
+    ],
+    "repairer": "Greenfield Interiors",
+    "invoice_number": "INV-1009",
+    "invoice_date": "2026-10-13",
+    "billed_to": "Ben Carter",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Kitchen cupboards",
+        "amount": "980.00"
+      },
+      {
+        "description": "Smoke cleaning",
+        "amount": "340.00"
+      },
+      {
+        "description": "Paint and finish",
+        "amount": "330.00"
+      }
+    ],
+    "tax": "132.00",
+    "total": "1782.00"
+  },
+  "route": "ready",
+  "reason": null
+}

@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-024",
+  "policyholder": {
+    "first_name": "Mei",
+    "last_name": "Tanaka",
+    "address": "27 Mill Lane, Springfield",
+    "email": "mei.tanaka@example.com"
+  },
+  "policy_number": "PL-20424",
+  "third_parties": [],
+  "claim_date": "2026-10-26",
+  "loss_at": "2026-10-25T08:48:00",
+  "place": "Station Street, Northfield",
+  "people_injured": 0,
+  "description": "A fire in the kitchen burned the cupboards."
+}

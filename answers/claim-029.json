@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "claim-029",
+    "policyholder": {
+      "first_name": "Ben",
+      "last_name": "Carter",
+      "address": "32 Orchard Avenue, Westbrook",
+      "email": "ben.carter@example.com"
+    },
+    "policy_number": "PL-20429",
+    "third_parties": [],
+    "claim_date": "2026-10-31",
+    "loss_at": "2026-10-30T13:23:00",
+    "place": "Orchard Avenue, Westbrook",
+    "people_injured": 0,
+    "description": "Rain came in through the roof.",
+    "damage": [
+      "property",
+      "building",
+      "water",
+      "roof"
+    ],
+    "repairer": "Cedar Lane Builders",
+    "invoice_number": "INV-1029",
+    "invoice_date": "2026-11-02",
+    "billed_to": "Ben Carter",
+    "currency": "USD",
+    "lines": [
+      {
+        "description": "Tile repair",
+        "amount": "275.00"
+      },
+      {
+        "description": "Ceiling paint",
+        "amount": "130.50"
+      },
+      {
+        "description": "Labour, 2 hours",
+        "amount": "120.00"
+      }
+    ],
+    "tax": "42.04",
+    "total": "567.54"
+  },
+  "route": "review",
+  "reason": "wrong_currency"
+}

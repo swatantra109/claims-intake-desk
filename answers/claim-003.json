@@ -1,0 +1,47 @@
+{
+  "claim": {
+    "claim_id": "claim-003",
+    "policyholder": {
+      "first_name": "Tom",
+      "last_name": "Okafor",
+      "address": "6 Mill Lane, Springfield",
+      "email": "tom.okafor@example.com"
+    },
+    "policy_number": "PL-20403",
+    "third_parties": [],
+    "claim_date": "2026-10-05",
+    "loss_at": "2026-10-04T11:21:00",
+    "place": "Station Street, Northfield",
+    "people_injured": 0,
+    "description": "Rain came in through the roof.",
+    "damage": [
+      "property",
+      "building",
+      "water",
+      "roof"
+    ],
+    "repairer": "Cedar Lane Builders",
+    "invoice_number": "INV-1003",
+    "invoice_date": "2026-10-07",
+    "billed_to": "Tom Okafor",
+    "currency": "EUR",
+    "lines": [
+      {
+        "description": "Tile repair",
+        "amount": "275.00"
+      },
+      {
+        "description": "Ceiling paint",
+        "amount": "130.50"
+      },
+      {
+        "description": "Labour, 2 hours",
+        "amount": "120.00"
+      }
+    ],
+    "tax": "42.04",
+    "total": "567.54"
+  },
+  "route": "ready",
+  "reason": null
+}

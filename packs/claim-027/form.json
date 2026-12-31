@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-027",
+  "policyholder": {
+    "first_name": "Omar",
+    "last_name": "Haddad",
+    "address": "30 Mill Lane, Springfield",
+    "email": "omar.haddad@example.com"
+  },
+  "policy_number": "PL-20427",
+  "third_parties": [],
+  "claim_date": "2026-10-29",
+  "loss_at": "2026-10-28T11:09:00",
+  "place": "Station Street, Northfield",
+  "people_injured": 0,
+  "description": "A pipe burst behind the kitchen wall."
+}

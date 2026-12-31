@@ -1,0 +1,16 @@
+{
+  "claim_id": "claim-005",
+  "policyholder": {
+    "first_name": "Carlos",
+    "last_name": "Duarte",
+    "address": "8 Orchard Avenue, Westbrook",
+    "email": "carlos.duarte@example.com"
+  },
+  "policy_number": "PL-20405",
+  "third_parties": [],
+  "claim_date": "2026-10-07",
+  "loss_at": "2026-10-06T13:35:00",
+  "place": "Orchard Avenue, Westbrook",
+  "people_injured": 0,
+  "description": "There was a theft, and my laptop is gone."
+}
