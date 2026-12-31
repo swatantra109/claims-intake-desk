@@ -1,0 +1,5 @@
+{
+  "VisibilityTimeout": "180",
+  "RedrivePolicy": "{\"deadLetterTargetArn\": \"arn:aws:sqs:REGION:ACCOUNT_ID:claims-failed\", \"maxReceiveCount\": 3}",
+  "Policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"events.amazonaws.com\"}, \"Action\": \"sqs:SendMessage\", \"Resource\": \"arn:aws:sqs:REGION:ACCOUNT_ID:claims\", \"Condition\": {\"ArnEquals\": {\"aws:SourceArn\": \"arn:aws:events:REGION:ACCOUNT_ID:rule/claims-submitted\"}}}]}"
+}

@@ -1,0 +1,4 @@
+{
+  "source": ["claims.form"],
+  "detail-type": ["ClaimSubmitted"]
+}
