@@ -1,0 +1,9 @@
+Rules = [
+    RowCount > 0,
+    IsComplete "claim_id",
+    IsUnique "claim_id",
+    ColumnValues "route" in ["ready", "review"],
+    Completeness "total" > 0.9,
+    ColumnValues "total" >= 0,
+    Completeness "damage" > 0.9
+]

@@ -1,0 +1,16 @@
+{
+  "Name": "claims",
+  "TableType": "EXTERNAL_TABLE",
+  "Parameters": {"classification": "json"},
+  "StorageDescriptor": {
+    "Location": "s3://BUCKET_NAME/tables/claims/",
+    "InputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+    "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+    "SerdeInfo": {"SerializationLibrary": "org.openx.data.jsonserde.JsonSerDe"},
+    "Columns": [
+      {"Name": "claim_id", "Type": "string"}, {"Name": "route", "Type": "string"},
+      {"Name": "damage", "Type": "string"}, {"Name": "currency", "Type": "string"},
+      {"Name": "invoice_number", "Type": "string"}, {"Name": "total", "Type": "double"}
+    ]
+  }
+}
