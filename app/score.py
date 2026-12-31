@@ -5,8 +5,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 # US dollars for one million tokens: (input, output). Check them before you quote them.
-PRICES = {"claude-opus-5-6": (4.00, 20.00), "claude-sonnet-5-6": (2.00, 10.00)}
-
+PRICES = {"claude-opus-5-6": (4.00, 20.00), "claude-sonnet-5-6": (2.00, 10.00),
+          "claude-haiku-5-5": (0.10, 0.50)}  # Haiku: for prompts up to 100,000 tokens
 
 def same(found, true) -> bool:
     """1106.2 equals 1106.20, and ASHA equals Asha. Anything else must match."""
