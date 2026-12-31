@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims intake desk</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; color: #1d2733; background: #f5f6f8; }
+  header { background: #12344d; color: white; padding: 12px 20px; display: flex; gap: 16px; align-items: center; }
+  header h1 { font-size: 18px; margin: 0 auto 0 0; }
+  #message { margin: 0; padding: 8px 20px 0; min-height: 24px; }
+  main { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 16px; padding: 16px; }
+  section { background: white; border: 1px solid #d9dee4; border-radius: 8px; padding: 16px; min-width: 0; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #12344d; background: white; cursor: pointer; }
+  button.main { background: #12344d; color: white; }
+  .row { display: block; width: 100%; text-align: left; border-color: #d9dee4; margin-top: 8px; }
+  .row small, .reasons { color: #9a3412; display: block; }
+  .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .paper { position: relative; border: 1px solid #d9dee4; }
+  .paper img, .photo { width: 100%; display: block; }
+  #box { position: absolute; border: 3px solid #d97706; background: #d9770633; display: none; }
+  label { display: block; margin-bottom: 8px; }
+  input, select { font: inherit; width: 100%; box-sizing: border-box; padding: 4px 8px; }
+  .missing { border: 2px solid #b91c1c; }
+  dt { color: #52606d; } dd { margin: 0 0 8px; }
+  @media (max-width: 800px) { main, .detail { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Claims intake desk</h1>
+  <span id="counts"></span>
+  <button id="sign">Sign in</button>
+</header>
+<p id="message" role="status"></p>
+<main hidden>
+  <section>
+    <form id="upload">
+      <label>Form details <input type="file" name="form.json" accept="application/json" required></label>
+      <label>Invoice <input type="file" name="invoice.pdf" accept="application/pdf" required></label>
+      <label>Photo <input type="file" name="photo-1.jpg" accept="image/jpeg"></label>
+      <button class="main">Send claim</button>
+    </form>
+    <div id="list"></div>
+  </section>
+  <section id="claim">Pick a claim on the left.</section>
+</main>
+<script>
+const CLIENT_ID = "__CLIENT_ID__", LOGIN = "__LOGIN__";
+const HOME = location.origin + "/";
+const $ = id => document.getElementById(id);
+const say = text => { $("message").textContent = text; };
+
+// Make one element. Text always goes in as text, never as HTML, because
+// it comes from documents that a stranger may have written.
+function make(tag, props = {}, ...children) {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...children);
+  return el;
+}
+
+// ---- Sign in with Cognito (authorization code with PKCE) ----
+const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)))
+  .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+async function signIn() {
+  const secret = b64(crypto.getRandomValues(new Uint8Array(32)));
+  const state = b64(crypto.getRandomValues(new Uint8Array(16)));
+  sessionStorage.setItem("secret", secret);
+  sessionStorage.setItem("state", state);
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret));
+  location.href = `${LOGIN}/oauth2/authorize?` + new URLSearchParams({
+    response_type: "code", client_id: CLIENT_ID, redirect_uri: HOME, scope: "openid",
+    state, code_challenge: b64(hash), code_challenge_method: "S256" });
+}
+
+async function finishSignIn() {
+  const back = new URLSearchParams(location.search);
+  if (!back.get("code")) return;
+  history.replaceState(null, "", "/");
+  if (back.get("state") !== sessionStorage.getItem("state")) return say("Sign-in didn't match. Try again.");
+  const reply = await fetch(`${LOGIN}/oauth2/token`, { method: "POST", body: new URLSearchParams({
+    grant_type: "authorization_code", client_id: CLIENT_ID, redirect_uri: HOME,
+    code: back.get("code"), code_verifier: sessionStorage.getItem("secret") }) });
+  if (reply.ok) sessionStorage.setItem("token", (await reply.json()).access_token);
+  else say("Sign-in failed. Try again.");
+}
+
+// ---- Talk to our API ----
+async function api(path, body) {
+  const reply = await fetch(path, {
+    method: body ? "POST" : "GET",
+    headers: { authorization: `Bearer ${sessionStorage.getItem("token")}` },
+    body: body && JSON.stringify(body) });
+  if (reply.status === 401) { sessionStorage.removeItem("token"); show(); throw new Error("Please sign in again."); }
+  const data = await reply.json();
+  if (!reply.ok) throw Object.assign(new Error(data.error), { fields: data.fields });
+  return data;
+}
+
+async function refresh() {
+  const { claims } = await api("/claims");
+  const count = status => claims.filter(c => c.status === status).length;
+  $("counts").textContent = `${count("ready")} ready, ${count("review")} to review, ${count("approved")} approved`;
+  $("list").replaceChildren(...claims.map(c => make("button",
+    { className: "row", onclick: () => open(c.id) },
+    `${c.id}: ${c.status}`, make("small", { textContent: c.reasons.join(", ") }))));
+}
+
+// ---- One claim: the invoice on the left, the fields on the right ----
+async function open(id) {
+  const c = await api(`/claims/${id}`);
+  const picture = make("img", { src: c.picture, alt: "The invoice" }), box = make("div", { id: "box" });
+  const look = place => {
+    box.style.display = place ? "block" : "none";
+    if (place) ["left", "top", "width", "height"].forEach((side, i) => { box.style[side] = place.box[i] * 100 + "%"; });
+  };
+  const { damage, damage_evidence, lines, photo_damage, ...plain } = c.found;
+  const input = (value, place, hint = "") => make("input", {
+    value: value ?? "", placeholder: hint, className: (value ?? "") === "" ? "missing" : "",
+    onfocus: () => look(place) });
+  const named = (name, ...parts) => make("label", {}, name.replaceAll("_", " "), ...parts);
+
+  // What the customer submitted. It is shown, not edited.
+  const who = p => [p.first_name + " " + p.last_name, p.address, p.email].filter(Boolean).join(", ");
+  const { policyholder, third_parties, claim_id, ...rest } = c.form;
+  const submitted = make("dl", {}, ...[["policyholder", who(policyholder)],
+    ...third_parties.map((p, i) => [`third party ${i + 1}`, who(p)]), ...Object.entries(rest)]
+    .flatMap(([name, value]) => [make("dt", { textContent: name.replaceAll("_", " ") }), make("dd", { textContent: value })]));
+
+  // The rows of the invoice. More can be added.
+  const rows = [], table = make("div");
+  const addRow = line => {
+    const row = { description: input(line.description, null, "description"), amount: input(line.amount, null, "amount") };
+    rows.push(row);
+    table.append(named(`invoice row ${rows.length}`, row.description, row.amount));
+  };
+  lines.forEach(addRow);
+  const readRows = () => rows.map(row => ({ description: row.description.value.trim(), amount: row.amount.value.trim() }))
+    .filter(row => row.description || row.amount);
+
+  // The damage questions: each answer decides which list comes next
+  const LEVELS = ["damage", "type of damage", "origin of damage", "details"];
+  const path = [...damage], questions = make("div");
+  function drawQuestions() {
+    questions.replaceChildren();
+    let options = c.tree;
+    for (let level = 0; Object.keys(options).length; level++) {
+      const allowed = path[level] in options;
+      if (!allowed) path.length = level;
+      const choices = ["", ...Object.keys(options)].map(name => make("option", {
+        value: name, textContent: name.replaceAll("_", " ") || "choose", selected: name === (path[level] ?? "") }));
+      questions.append(named(LEVELS[level], make("select", { className: allowed ? "" : "missing",
+        onchange: event => { path.splice(level, path.length, ...[event.target.value].filter(Boolean)); drawQuestions(); }
+      }, ...choices)));
+      if (!allowed) break;
+      options = options[path[level]];
+    }
+  }
+  drawQuestions();
+
+  const inputs = Object.fromEntries(Object.entries(plain).map(([name, value]) => [name, input(value, c.places[name])]));
+
+  async function decide(decision) {
+    const text = field => field.value.trim() || null;
+    const fixed = { ...Object.fromEntries(Object.entries(inputs).map(([name, field]) => [name, text(field)])),
+      lines: readRows(), damage: path, damage_evidence, photo_damage };
+    try {
+      await api(`/claims/${id}/decision`, { decision, fields: fixed });
+      say(`${id} was ${decision}.`);
+      $("claim").textContent = "Pick a claim on the left.";
+      setTimeout(refresh, 1500);
+    } catch (error) { say(`${error.message} ${(error.fields || []).join(", ")}`); }
+  }
+  const waiting = ["ready", "review"].includes(c.status);
+  $("claim").replaceChildren(
+    make("h2", { textContent: `${id}: ${c.status}` }),
+    make("p", { className: "reasons", textContent: c.reasons.join(", ") }),
+    make("div", { className: "detail" },
+      make("div", {},
+        make("div", { className: "paper" }, picture, box),
+        ...c.photos.map(src => make("img", { src, className: "photo", alt: "Damage photo" })),
+        make("p", { textContent: photo_damage || "" }), submitted),
+      make("div", {}, make("p", { textContent: damage_evidence ? `Words the model relied on: “${damage_evidence}”` : "The model found no words that show the cause." }),
+        questions, ...Object.entries(inputs).map(([name, field]) => named(name, field)),
+        table, make("button", { textContent: "Add invoice row", onclick: () => addRow({}) }), make("hr"),
+        make("button", { className: "main", textContent: "Approve", disabled: !waiting, onclick: () => decide("approved") }), " ",
+        make("button", { textContent: "Return to customer", disabled: !waiting, onclick: () => decide("returned") }))));
+}
+
+// ---- A stand-in for the customer's form: details, then files, then "submitted" ----
+$("upload").onsubmit = async event => {
+  event.preventDefault();
+  const form = event.target;
+  try {
+    const { id, uploads, types } = await api("/claims", JSON.parse(await form.elements["form.json"].files[0].text()));
+    for (const name of Object.keys(uploads)) {
+      const file = form.elements[name].files[0];
+      if (!file) continue;
+      const reply = await fetch(uploads[name], { method: "PUT", body: file, headers: { "content-type": types[name] } });
+      if (!reply.ok) throw new Error(`${name} could not be sent.`);
+    }
+    await api(`/claims/${id}/submit`, {});
+    form.reset();
+    say(`${id} was submitted.`);
+    setTimeout(refresh, 3000);
+  } catch (error) { say(`${error.message} ${(error.fields || []).join(", ")}`); }
+};
+
+function show() {
+  const signedIn = !!sessionStorage.getItem("token");
+  document.querySelector("main").hidden = !signedIn;
+  $("sign").textContent = signedIn ? "Refresh" : "Sign in";
+  $("sign").onclick = signedIn ? refresh : signIn;
+  if (signedIn) refresh().catch(error => say(error.message));
+}
+finishSignIn().then(show);
+</script>
+</body>
+</html>
