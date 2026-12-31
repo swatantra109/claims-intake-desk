@@ -1,0 +1,71 @@
+{
+  "Comment": "One run per claim. Only the claim number is passed between steps.",
+  "StartAt": "ReadDocuments",
+  "States": {
+    "ReadDocuments": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "claims-read", "Payload.$": "$"},
+      "OutputPath": "$.Payload",
+      "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 2, "BackoffRate": 2, "MaxAttempts": 3, "JitterStrategy": "FULL"}],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "CheckRules"}],
+      "Next": "MaskText"
+    },
+    "MaskText": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "claims-mask", "Payload.$": "$"},
+      "OutputPath": "$.Payload",
+      "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 2, "BackoffRate": 2, "MaxAttempts": 3, "JitterStrategy": "FULL"}],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "CheckRules"}],
+      "Next": "ExtractFields"
+    },
+    "ExtractFields": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "claims-extract", "Payload.$": "$"},
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {"ErrorEquals": ["AuthenticationError", "BadRequestError"], "MaxAttempts": 0},
+        {"ErrorEquals": ["States.ALL"], "IntervalSeconds": 5, "BackoffRate": 2, "MaxAttempts": 3, "JitterStrategy": "FULL"}
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "CheckRules"}],
+      "Next": "CheckRules"
+    },
+    "CheckRules": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "claims-check", "Payload.$": "$"},
+      "OutputPath": "$.Payload",
+      "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 2, "BackoffRate": 2, "MaxAttempts": 3, "JitterStrategy": "FULL"}],
+      "Next": "NeedsAPerson"
+    },
+    "NeedsAPerson": {
+      "Type": "Choice",
+      "Choices": [{"Variable": "$.route", "StringEquals": "review", "Next": "WaitForPerson"}],
+      "Default": "ReadyForApproval"
+    },
+    "ReadyForApproval": {"Type": "Succeed"},
+    "WaitForPerson": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "Parameters": {
+        "FunctionName": "claims-ask",
+        "Payload": {"claim_id.$": "$.claim_id", "token.$": "$$.Task.Token"}
+      },
+      "TimeoutSeconds": 604800,
+      "ResultPath": "$.person",
+      "Retry": [{"ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2, "BackoffRate": 2, "MaxAttempts": 3}],
+      "Catch": [{"ErrorEquals": ["States.Timeout"], "ResultPath": "$.person", "Next": "SaveDecision"}],
+      "Next": "SaveDecision"
+    },
+    "SaveDecision": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "claims-finish", "Payload.$": "$"},
+      "OutputPath": "$.Payload",
+      "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 2, "BackoffRate": 2, "MaxAttempts": 3, "JitterStrategy": "FULL"}],
+      "End": true
+    }
+  }
+}
