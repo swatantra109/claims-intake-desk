@@ -59,3 +59,55 @@ class ModelFailed(Exception):
 class ModelStep(Protocol):
     """Any provider fits here if it has this one method."""
     def extract(self, given: ModelInput) -> Reading: ...
+
+
+class PatternModel:
+    """No AI: fixed patterns for one layout, and one set of words. Our free baseline."""
+
+    PATTERNS = {
+        "repairer": r"(.+)\nREPAIR INVOICE",
+        "invoice_number": r"Invoice number: (\S+)",
+        "invoice_date": r"Invoice date: (.+)",
+        "billed_to": r"Bill to: (.+)",
+        "currency": r"Total: ([A-Z]{3})",
+        "tax": r"VAT: ([\d.]+)",
+        "total": r"Total: [A-Z]{3} ([\d.]+)",
+    }
+    WORDS = {  # the first word found in the description decides
+        "hit my car": "vehicle own_vehicle collision", "pipe": "property building water pipe",
+        "storm": "property building storm", "roof": "property building water roof",
+        "fire": "property building fire", "theft": "property contents theft",
+    }
+
+    def extract(self, given: ModelInput) -> Reading:
+        values = {}
+        for name, pattern in self.PATTERNS.items():
+            match = re.search(pattern, given.text)
+            values[name] = match.group(1).strip() if match else None
+        if values["invoice_date"]:
+            values["invoice_date"] = datetime.strptime(values["invoice_date"], "%d %b %Y").date().isoformat()
+        story = re.search(r"What happened: (.+)", given.text).group(1).lower()
+        path = next((p.split() for word, p in self.WORDS.items() if word in story), [])
+        rows = re.findall(r"Item: (.+) = ([\d.]+)", given.text)
+        lines = [ReadLine(description=d, amount=a) for d, a in rows]
+        return Reading(Extraction(**values, damage=path, lines=lines, photo_damage=None), "pattern")
+
+
+class OffModel:
+    """The off switch: reads nothing, so every claim goes to a person."""
+
+    def extract(self, given: ModelInput) -> Reading:
+        return Reading(EMPTY, "off")
+
+
+def get_model() -> ModelStep:
+    """Pick the provider named in the MODEL_PROVIDER setting."""
+    name = os.environ.get("MODEL_PROVIDER", "pattern")
+    if name == "pattern":
+        return PatternModel()
+    if name == "off":
+        return OffModel()
+    if name == "claude":
+        from app.claude_model import ClaudeModel  # imported only when it is used
+        return ClaudeModel()
+    raise ValueError(f"Unknown MODEL_PROVIDER: {name}")
