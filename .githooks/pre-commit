@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs before every commit. Any exit code other than 0 cancels the commit.
+
+# Homebrew's folder, so the check also works when VS Code makes the commit.
+PATH="/opt/homebrew/bin:$PATH"
+
+# No scanner means no commit. A missing check must never pass silently.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "Commit stopped: gitleaks is not installed. Run: brew install gitleaks"
+  exit 1
+fi
+
+# Scan only what is about to be committed, and hide the key in the output.
+if ! gitleaks git --pre-commit --staged --redact --verbose --no-banner --no-color; then
+  echo "Commit stopped: a key or password was found. Move it to .env, then try again."
+  exit 1
+fi
