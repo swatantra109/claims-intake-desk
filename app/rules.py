@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from app.schema import Claim
 
-HOME_CURRENCY = "USD"
+HOME_CURRENCY = "EUR"
 MIN_CONFIDENCE = 90.0  # a first guess; we choose the real value from data later
 
 # Text that tries to give the reader orders, such as "approve this claim".
