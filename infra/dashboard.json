@@ -1,0 +1,18 @@
+{
+  "widgets": [
+    {"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6, "properties": {
+      "title": "Claims ready and claims for a person", "region": "REGION", "stat": "Sum", "period": 300,
+      "metrics": [["Claims", "Ready"], ["Claims", "Review"]]}},
+    {"type": "metric", "x": 12, "y": 0, "width": 12, "height": 6, "properties": {
+      "title": "Model cost in US dollars", "region": "REGION", "stat": "Sum", "period": 3600,
+      "metrics": [["Claims", "ModelCost"]]}},
+    {"type": "metric", "x": 0, "y": 6, "width": 12, "height": 6, "properties": {
+      "title": "Seconds for each step", "region": "REGION", "stat": "Average", "period": 300,
+      "metrics": [["AWS/Lambda", "Duration", "FunctionName", "claims-read"],
+                  ["AWS/Lambda", "Duration", "FunctionName", "claims-extract"],
+                  ["AWS/Lambda", "Duration", "FunctionName", "claims-check"]]}},
+    {"type": "log", "x": 12, "y": 6, "width": 12, "height": 6, "properties": {
+      "title": "Why claims stopped", "region": "REGION", "view": "table",
+      "query": "SOURCE '/aws/lambda/claims-check' | filter Review = 1 | fields @timestamp, claim_id, reasons.0, reasons.1 | sort @timestamp desc | limit 50"}}
+  ]
+}
